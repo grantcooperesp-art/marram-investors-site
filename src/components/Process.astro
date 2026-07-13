@@ -1,0 +1,26 @@
+---
+const steps = [
+  { title: "Confidential conversation", body: "30 minutes, no slides. We listen, ask a few questions, and tell you honestly whether we might be the right partner. If we're not, we'll usually know someone who is." },
+  { title: "Mutual diligence", body: "Typically 4–8 weeks. We dig into the business, the team, the market, the numbers — and you dig into us. We meet the operators in our network who've worked with us before." },
+  { title: "Indicative offer & terms", body: "A clear, written proposal on structure, ticket, governance and reinvestment. No auction pressure, no artificial deadlines." },
+  { title: "Partnership", body: "From completion onwards, we work alongside the management team as genuine partners — engaged when it matters, deliberately out of the way when it doesn't." },
+];
+---
+<section>
+  <div class="wrap">
+    <div class="section-head" style="text-align: center; margin-left: auto; margin-right: auto;">
+      <div class="section-eyebrow" style="display: inline-block;">Working with Marram</div>
+      <h2>From first conversation to <em>partnership</em>.</h2>
+      <p>A clear, deliberate process — and a real human at every stage.</p>
+    </div>
+
+    <ol class="timeline">
+      {steps.map((s) => (
+        <li>
+          <strong>{s.title}</strong>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

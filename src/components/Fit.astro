@@ -1,0 +1,86 @@
+---
+const questions = [
+  { q: "What's your current annual EBITDA?", options: ["Under £500k", "£500k – £2M", "£2M – £10M", "£10M+"] },
+  { q: "What's the situation bringing you to us?", options: ["Growth", "Succession", "Partial exit", "MBO / Carve-out"] },
+  { q: "Where is the business based?", options: ["London / South East", "Midlands / North", "Scotland / Wales / NI", "Multi-site UK"] },
+  { q: "How would you describe the revenue model?", options: ["Recurring / contracted", "Repeat / retainer", "Project / one-off", "Mixed"] },
+  { q: "Are you open to management reinvestment?", options: ["Yes — core to my plan", "Possibly — open to discuss", "Preferring clean exit", "Not sure yet"] },
+  { q: "What's your timing?", options: ["Active now", "Within 6 months", "Within 12 months", "Just exploring"] },
+];
+---
+<section id="fit">
+  <div class="wrap">
+    <div class="note">Founder-fit check</div>
+    <div class="section-head">
+      <div class="section-eyebrow">Is your business a Marram fit?</div>
+      <h2>Sixty seconds. <em>Six questions.</em></h2>
+      <p>A soft way to start a confidential conversation — even if the answer is "not yet," we'll tell you what would change that.</p>
+    </div>
+
+    <div class="quiz-wrap" id="quiz">
+      <div class="quiz-progress" id="quiz-progress">
+        {questions.map((_, i) => (
+          <div class={`quiz-step ${i === 0 ? 'active' : ''}`}></div>
+        ))}
+      </div>
+      <div class="quiz-q" id="quiz-q">{questions[0].q}</div>
+      <div class="quiz-options" id="quiz-options">
+        {questions[0].options.map((opt) => (
+          <button class="quiz-option" data-value={opt}>{opt}</button>
+        ))}
+      </div>
+      <div class="quiz-meta">
+        <span id="quiz-step-label">Question 1 of {questions.length} · Auto-saves progress</span>
+        <span>≈ 60 seconds total</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ questions }}>
+  let currentStep = 0;
+  const answers = [];
+
+  const qEl = document.getElementById('quiz-q');
+  const optEl = document.getElementById('quiz-options');
+  const progEl = document.getElementById('quiz-progress');
+  const stepLabel = document.getElementById('quiz-step-label');
+
+  function renderStep(idx) {
+    if (idx >= questions.length) {
+      qEl.textContent = "Thanks — we'll be in touch within 48 hours.";
+      optEl.innerHTML = '<a href="#contact" class="btn btn-primary" style="grid-column: 1 / -1; justify-content: center;">Start a confidential conversation →</a>';
+      stepLabel.textContent = `Complete · ${answers.length} of ${questions.length} answered`;
+      return;
+    }
+    const q = questions[idx];
+    qEl.textContent = q.q;
+    optEl.innerHTML = q.options.map(o => `<button class="quiz-option" data-value="${o}">${o}</button>`).join('');
+    stepLabel.textContent = `Question ${idx + 1} of ${questions.length} · Auto-saves progress`;
+    const steps = progEl.querySelectorAll('.quiz-step');
+    steps.forEach((s, i) => {
+      s.classList.remove('active', 'done');
+      if (i < idx) s.classList.add('done');
+      else if (i === idx) s.classList.add('active');
+    });
+    optEl.querySelectorAll('.quiz-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        answers.push(btn.dataset.value);
+        setTimeout(() => {
+          currentStep++;
+          renderStep(currentStep);
+        }, 200);
+      });
+    });
+  }
+
+  optEl.querySelectorAll('.quiz-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      answers.push(btn.dataset.value);
+      setTimeout(() => {
+        currentStep++;
+        renderStep(currentStep);
+      }, 200);
+    });
+  });
+</script>

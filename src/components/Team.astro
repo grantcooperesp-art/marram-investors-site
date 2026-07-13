@@ -1,0 +1,31 @@
+---
+const team = [
+  { name: "Marram Principal", role: "Founder · Managing Partner", bio: "20+ years building and investing in UK lower mid-market businesses. Operator first, investor second.", initial: "M" },
+  { name: "Co-Principal", role: "Partner", bio: "Background in operational transformation across regulated B2B services. Leads Marram's TIC&C thesis.", initial: "P" },
+  { name: "Operating Partner", role: "Vertical SaaS", bio: "Built and sold two UK vertical SaaS businesses. Now sits on Marram portfolio boards.", initial: "A" },
+  { name: "Operating Partner", role: "B2B Services", bio: "Former CEO of a UK B2B services group. Supports portfolio management teams on commercial scale-up.", initial: "O" },
+];
+---
+<section id="team" style="background: var(--bg-surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">The people</div>
+      <h2>A small team, with <em>operating depth</em>.</h2>
+      <p>Every conversation is with one of the principals below. No layers, no junior process teams — the person you meet writes the cheque and sits on the board.</p>
+    </div>
+
+    <div class="team-grid">
+      {team.map((member) => (
+        <div class="team-card">
+          <div class="team-photo">{member.initial}</div>
+          <div class="team-info">
+            <div class="team-name">{member.name}</div>
+            <div class="team-role">{member.role}</div>
+            <p class="team-bio">{member.bio}</p>
+            <a href="#" class="team-link">Read bio →</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
